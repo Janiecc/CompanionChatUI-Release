@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.xcconfig
+*.env
+.env*
+*.mobileprovision
+*.p12
+*.p8
+
+/Vendor/GavanieMotion.xcframework/
+/Vendor/.fallback
