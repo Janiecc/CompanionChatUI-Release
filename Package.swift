@@ -19,8 +19,8 @@ if usesCompatibilityMode {
 } else {
     motionTarget = .binaryTarget(
         name: "GavanieMotion",
-        url: "https://github.com/Janiecc/CompanionChatUI-Release/releases/download/motion-v0.1.0-rc.2/GavanieMotion.xcframework.zip",
-        checksum: "2d78a5902b54bf5978232634cca4f02d1724b1ce850625d67eb7b030dbc713e1"
+        url: "https://github.com/Janiecc/CompanionChatUI-Release/releases/download/motion-v0.1.0-rc.3/GavanieMotion.xcframework.zip",
+        checksum: "50eba0afae1f227f6033dd052d96894a30b0c00c582aaba8f3348566aeb7f32c"
     )
 }
 

@@ -561,9 +561,9 @@ extension GavanieMotionProvider {
         return nil
     }
 
-    public func recordDockHeight(_ height: CGFloat) {
+    public func recordDockFrame(height: CGFloat, bottomClearance: CGFloat, bottomInWindow: CGFloat) {
         #if canImport(GavanieMotion)
-        engine.recordDockHeight(height)
+        engine.recordDockFrame(height: height, bottomClearance: bottomClearance, bottomInWindow: bottomInWindow)
         #endif
     }
 
@@ -579,7 +579,7 @@ extension GavanieMotionProvider {
 
     @ViewBuilder public static func nativeDock<Composer: View, Panel: View, Revision: Equatable>(
         surface: ChatDockSurface, revision: Revision, reduceMotion: Bool,
-        onFrame: @escaping (CGFloat, CGFloat, Bool) -> Void,
+        onFrame: @escaping (_ height: CGFloat, _ bottomClearance: CGFloat, _ bottomInWindow: CGFloat, _ moving: Bool) -> Void,
         @ViewBuilder composer: () -> Composer,
         @ViewBuilder panel: @escaping (ChatDockSurface, CGFloat, UUID) -> Panel
     ) -> some View {

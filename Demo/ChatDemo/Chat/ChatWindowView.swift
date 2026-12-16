@@ -342,9 +342,9 @@ struct ChatWindowView: View {
             ?? max(22, viewport.height - 210)
     }
 
-    private func recordDock(_ height: CGFloat, _ bottom: CGFloat, _ moving: Bool) {
+    private func recordDock(_ height: CGFloat, _ bottomClearance: CGFloat, _ bottom: CGFloat, _ moving: Bool) {
         withAnimation(nil) {
-            advancedMotion.recordDockHeight(height)
+            advancedMotion.recordDockFrame(height: height, bottomClearance: bottomClearance, bottomInWindow: bottom)
             if dockBottomInWindow != bottom { dockBottomInWindow = bottom }
             if !moving { settledDockHeight = height }
         }
