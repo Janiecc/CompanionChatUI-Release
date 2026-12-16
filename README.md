@@ -2,13 +2,13 @@
 
 一个面向 AI 陪伴场景的 iMessage 风格 SwiftUI 聊天界面。
 
-CompanionChatUI 来自 Gavanie 正式产品中正在使用的 Chat 呈现层。我把其中相对独立的聊天 UI 抽离成了一个可以单独运行的项目：包括会话列表、消息气泡、多行输入框、发送状态、Thought Process / Tool Calling、照片与表情包、Chat Info、壁纸与 Liquid Glass，以及整套动效的公开接入层。
+CompanionChatUI 是一个可以独立运行的聊天 UI 项目，包含会话列表、消息气泡、多行输入框、发送状态、Thought Process / Tool Calling、照片与表情包、Chat Info、壁纸与 Liquid Glass，以及完整动效的公开接入层。
 
-它自带本地 Demo，不需要 API Key，不需要后端，也不会连接 Gavanie 的生产环境。clone 下来就可以直接看界面和交互。
+它自带本地 Demo，不需要 API Key，不需要后端，也不会连接任何生产服务。clone 下来就可以直接看界面和交互。
 
 **[English version ↓](#english)**
 
-<!-- 在正式公开前，把真机录制的 Gavanie / CompanionChatUI Demo 放在这里。 -->
+<!-- 在正式公开前，把真机录制的 CompanionChatUI Demo 放在这里。 -->
 
 ## 主要内容
 
@@ -41,9 +41,9 @@ Chat List → Chat Window → Chat Info
 
 CompanionChatUI 的 SwiftUI 界面、展示模型、本地数据源和 adapter 都是开源的。
 
-但我没有把 Gavanie 的核心动画实现一起开放源码。
+核心动画实现没有一起开放源码，而是通过单独发布的 proprietary XCFramework 提供。发送路径、几何计算、时间曲线、复杂 handoff、撤回 Shader、键盘 / transcript 协调等实现都留在 binary 内部；公开仓只保留语义化调用接口。
 
-完整动效由单独发布的 **GavanieMotion.xcframework** 提供，包括发送路径、几何计算、时间曲线、复杂 handoff、撤回 Shader、键盘 / transcript 协调等实现。公开仓只保留语义化的调用接口，因此可以完整体验这些动画，又不会把具体实现塞进 UI 代码里。
+这样既可以直接体验完整动效，也不会把动画实现和 UI 层绑死。
 
 ```text
 本地 Demo 数据
@@ -52,10 +52,10 @@ SwiftUI UI / 状态
       ↓
 ChatMotion adapter
       ↓
-GavanieMotion.xcframework
+Proprietary Motion XCFramework
 ```
 
-默认配置会通过 SwiftPM 自动获取仓库 Release 中固定版本的 GavanieMotion binary。
+默认配置会通过 SwiftPM 自动获取仓库 Release 中固定版本的 motion binary。
 
 如果你只想运行公开源码，也可以启用 compatibility mode；此时不会加载 proprietary binary，而是使用系统效果和公开 fallback。
 
@@ -65,7 +65,7 @@ GavanieMotion.xcframework
 - macOS 26.0+（运行 Swift package tests）
 - 支持 Swift 6.2+ toolchain 的 Xcode
 
-当前 GavanieMotion binary 包含：
+当前 motion binary 包含：
 
 - iPhoneOS arm64
 - iOS Simulator SDK arm64
@@ -92,21 +92,11 @@ xcodebuild \
   build
 ```
 
-`Package.swift` 会默认解析已经固定版本和 checksum 的 GavanieMotion release。
-
-### 使用本地 GavanieMotion
-
-如果你正在本地调试 framework，可以把兼容版本放到：
-
-```text
-Vendor/GavanieMotion.xcframework
-```
-
-Package 会优先使用本地 binary，而不是远程 Release。
+`Package.swift` 会默认解析已经固定版本和 checksum 的 motion release。
 
 ### Compatibility Mode
 
-如果不想加载 GavanieMotion：
+如果不想加载 proprietary motion binary：
 
 ```sh
 mkdir -p Vendor
@@ -129,7 +119,7 @@ Demo 工程中还包含覆盖 Chat List → Chat Window → Chat Info 主流程�
 
 ## 这个仓库是什么，又不是什么
 
-CompanionChatUI 是一个**可以直接运行的聊天呈现层参考实现**，不是完整 AI 陪伴产品，也不是把 Gavanie 整套后端一起打包出来的聊天 SDK。
+CompanionChatUI 是一个**可以直接运行的聊天呈现层参考实现**，不是完整 AI 陪伴产品，也不是一个开箱即用、已经接好模型和后端的聊天 SDK。
 
 这里包含：
 
@@ -144,9 +134,9 @@ CompanionChatUI 是一个**可以直接运行的聊天呈现层参考实现**，
 这里不包含：
 
 - AI provider 接入
-- Gavanie production Gateway / Owner BFF
-- Memory Vault 或长期记忆运行时
-- MCP / Codex runtime
+- production backend / gateway
+- 长期记忆运行时
+- MCP / agent runtime
 - 登录、认证与 credential 生命周期
 - production diagnostics 的传输与持久化
 - 真实聊天、Prompt、Memory、身份信息或生产服务地址
@@ -166,14 +156,14 @@ Sources/
 Tests/
   ChatCoreTests/        presentation / state tests
 
-Package.swift           SwiftPM + GavanieMotion binary target
+Package.swift           SwiftPM + proprietary motion binary target
 OPEN_SOURCE_SCOPE.md    开源边界说明
 NOTICE.md               资源与源码来源说明
 ```
 
 ## 隐私
 
-Demo 不会连接 Gavanie 的生产服务。
+Demo 不会连接任何生产服务。
 
 示例聊天、诊断数据、Moments 内容和媒体 fixture 都是本地或合成内容。你自己选择的照片和表情包也只由 Demo 在本地处理。
 
@@ -181,7 +171,7 @@ Demo 不会连接 Gavanie 的生产服务。
 
 CompanionChatUI 源码与原创 Demo 资源使用 [MIT License](LICENSE)。
 
-`GavanieMotion.xcframework` **不属于 MIT License 的覆盖范围**。它是单独分发的 proprietary binary，适用独立的 [GavanieMotion Binary License](GAVANIE_MOTION_LICENSE.md)，允许将已发布的 binary 与 CompanionChatUI 一起使用。
+随 Release 分发的 motion XCFramework **不属于 MIT License 的覆盖范围**。它是单独分发的 proprietary binary，适用独立的 [Motion Binary License](GAVANIE_MOTION_LICENSE.md)。
 
 资源与源码来源说明见 [NOTICE.md](NOTICE.md)。
 
@@ -195,9 +185,9 @@ CompanionChatUI 源码与原创 Demo 资源使用 [MIT License](LICENSE)。
 
 An iMessage-style SwiftUI chat interface for AI companions.
 
-CompanionChatUI is a source release of the chat presentation layer used in Gavanie: conversation lists, grouped message bubbles, a multiline composer, rich message states, Chat Info, local media, appearance controls, and the motion hooks that tie the experience together.
+CompanionChatUI is a standalone chat UI project built with SwiftUI. It includes conversation lists, grouped message bubbles, a multiline composer, delivery states, Thought Process / Tool Calling presentation, photos and stickers, Chat Info, wallpapers, Liquid Glass, and a public integration layer for its motion system.
 
-It ships with a runnable local demo. No AI provider, backend, account, memory service, or production data is required.
+It ships with a runnable local demo. No API key, backend, account, memory service, or production data is required.
 
 ## Highlights
 
@@ -230,7 +220,7 @@ Photos and stickers selected in the demo remain on-device.
 
 The SwiftUI hierarchy, display models, demo data source, and adapter layer are open source.
 
-Advanced animation choreography is provided by **GavanieMotion**, a separately distributed proprietary XCFramework. The public adapter exposes semantic operations such as preparing a send, presenting outgoing media, coordinating transcript layout, and revealing delivery state; the geometry, timing curves, shader work, and motion choreography remain inside the binary.
+The core animation implementation is distributed separately as a proprietary XCFramework. Send geometry, timing curves, complex handoffs, recall shader work, and keyboard/transcript choreography remain inside the binary, while the public repository exposes only semantic integration APIs.
 
 ```text
 Local demo data
@@ -239,10 +229,10 @@ SwiftUI presentation
       ↓
 ChatMotion adapter
       ↓
-GavanieMotion.xcframework
+Proprietary Motion XCFramework
 ```
 
-The default build uses the pinned GavanieMotion binary from the repository release.
+The default build resolves the pinned motion binary from the repository release through SwiftPM.
 
 A compatibility mode is also available and builds without the proprietary binary, using the public fallback presentation paths instead.
 
@@ -252,7 +242,7 @@ A compatibility mode is also available and builds without the proprietary binary
 - macOS 26.0 or later for Swift package tests
 - Xcode with a Swift 6.2 or later toolchain
 
-The current GavanieMotion release contains arm64 slices for iPhoneOS and the iOS Simulator SDK.
+The current motion binary contains arm64 slices for iPhoneOS and the iOS Simulator SDK.
 
 ## Run the demo
 
@@ -276,21 +266,11 @@ xcodebuild \
   build
 ```
 
-SwiftPM resolves the pinned GavanieMotion release automatically through `Package.swift`.
-
-### Local binary override
-
-For local framework development, place a compatible binary at:
-
-```text
-Vendor/GavanieMotion.xcframework
-```
-
-The package will prefer that local copy over the remote release.
+SwiftPM resolves the pinned motion release automatically through `Package.swift`.
 
 ### Compatibility mode
 
-To build without GavanieMotion:
+To build without the proprietary motion binary:
 
 ```sh
 mkdir -p Vendor
@@ -311,7 +291,7 @@ The demo project also contains UI tests for the main Chat List → Chat Window �
 
 ## What this repository is — and is not
 
-CompanionChatUI is a **presentation-layer reference and runnable demo**, not a complete AI companion backend or turnkey chat SDK.
+CompanionChatUI is a **presentation-layer reference and runnable demo**, not a complete AI companion product or a turnkey chat SDK with model/backend integration already included.
 
 Included:
 
@@ -325,9 +305,9 @@ Included:
 Not included:
 
 - AI provider integration
-- production Gateway / Owner BFF
-- Memory Vault or long-term memory runtime
-- MCP / Codex runtime integration
+- production backend / gateway
+- long-term memory runtime
+- MCP / agent runtime integration
 - authentication or credential lifecycle
 - production diagnostics transport/storage
 - real conversations, prompts, memories, identities, or service origins
@@ -347,14 +327,14 @@ Sources/
 Tests/
   ChatCoreTests/        Presentation/state tests
 
-Package.swift           SwiftPM + GavanieMotion binary target
+Package.swift           SwiftPM + proprietary motion binary target
 OPEN_SOURCE_SCOPE.md    Public/private extraction boundary
 NOTICE.md               Asset and source notes
 ```
 
 ## Privacy
 
-The demo does not contact Gavanie production services.
+The demo does not contact any production service.
 
 Sample conversations, diagnostics, Moments content, and media fixtures are synthetic/local. User-selected photos and stickers are processed and stored locally by the demo.
 
@@ -362,6 +342,6 @@ Sample conversations, diagnostics, Moments content, and media fixtures are synth
 
 The CompanionChatUI source and original demo artwork are available under the [MIT License](LICENSE).
 
-`GavanieMotion.xcframework` is **not** covered by the MIT license. It is proprietary and distributed under the separate [GavanieMotion binary license](GAVANIE_MOTION_LICENSE.md), which permits use of the distributed binary with CompanionChatUI.
+The motion XCFramework distributed with the release is **not** covered by the MIT license. It is proprietary and distributed under the separate [Motion Binary License](GAVANIE_MOTION_LICENSE.md).
 
 Asset and source provenance notes are documented in [NOTICE.md](NOTICE.md).
