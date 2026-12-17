@@ -109,9 +109,11 @@ mkdir -p Vendor
 touch Vendor/.fallback
 ```
 
-重新 resolve / build 即可。
+建议在首次 package resolution 前创建 `Vendor/.fallback`，然后再打开工程并 resolve / build。
 
-删除 `Vendor/.fallback` 后会恢复完整动效版本。
+如果当前 checkout 已经解析过带 proprietary motion binary 的配置，Xcode / SwiftPM 可能继续沿用已有 package graph。此时请先重置 Xcode 的 package cache，或使用一个 fresh checkout，再启用 compatibility mode。
+
+删除 `Vendor/.fallback` 后，如 Xcode 仍沿用旧的 package graph，同样需要重新解析 package 或清理对应缓存后再恢复完整动效版本。
 
 ## 测试
 
@@ -285,7 +287,11 @@ mkdir -p Vendor
 touch Vendor/.fallback
 ```
 
-Resolve/build the package again. Remove `Vendor/.fallback` to return to the full-motion configuration.
+Create `Vendor/.fallback` before the first package resolution when possible, then open the project and resolve/build normally.
+
+If the current checkout has already resolved the proprietary motion binary, Xcode / SwiftPM may continue using the existing package graph. In that case, reset the relevant Xcode package cache or use a fresh checkout before enabling compatibility mode.
+
+When removing `Vendor/.fallback` to return to the full-motion configuration, re-resolve the package or clear the corresponding cache if Xcode keeps using the previous package graph.
 
 ## Tests
 
