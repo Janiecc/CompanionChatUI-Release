@@ -179,7 +179,7 @@ struct ChatAttachmentPanel: View {
                             .foregroundStyle(.white)
                             .frame(width: 60, height: 60)
                             .background(
-                                scene == .lightBlue ? .black : Color(uiColor: .systemGray).opacity(0.25),
+                                scene == .lightBlue ? .black.opacity(0.30) : Color(uiColor: .systemGray).opacity(0.25),
                                 in: .circle
                             )
                         Text(action.rawValue)
