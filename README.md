@@ -8,7 +8,13 @@ CompanionChatUI 是一个可以独立运行的聊天 UI 项目，包含会话列
 
 **[English version ↓](#english)**
 
-<!-- 在正式公开前，把真机录制的 CompanionChatUI Demo 放在这里。 -->
+## Demo
+
+[![CompanionChatUI demo](Docs/Demo/companionchatui-demo-cover.png)](Docs/Demo/companionchatui-demo.mp4)
+
+一个简短的本地 Demo，展示了 Chat List、Chat Window、multiline send、Large Emoji、media/sticker、Thought Process / Tool Calling 以及 Chat Info。
+
+> 点击封面查看演示视频（本地 Demo，使用合成/本地数据录制）。
 
 ## 主要内容
 
@@ -188,6 +194,8 @@ An iMessage-style SwiftUI chat interface for AI companions.
 CompanionChatUI is a standalone chat UI project built with SwiftUI. It includes conversation lists, grouped message bubbles, a multiline composer, delivery states, Thought Process / Tool Calling presentation, photos and stickers, Chat Info, wallpapers, Liquid Glass, and a public integration layer for its motion system.
 
 It ships with a runnable local demo. No API key, backend, account, memory service, or production data is required.
+
+A short local demo is available above. Click the cover image to watch the video.
 
 ## Highlights
 
