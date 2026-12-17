@@ -1,0 +1,77 @@
+CompanionChatUI Source-Available License 1.0
+
+Copyright (c) 2026 Janiecc. All rights reserved except as expressly granted below.
+
+1. Scope
+
+This license applies to the CompanionChatUI source code and original demo artwork distributed in this repository (the "Software"), except for components that state a separate license. The separately distributed motion XCFramework is not covered by this license.
+
+This is a source-available license. It is not an OSI-approved open-source license.
+
+2. Permitted Non-Commercial Use
+
+Subject to the conditions below, you may:
+- view, inspect, study, and evaluate the Software;
+- copy and run the Software for personal, educational, academic, research, or hobby purposes;
+- modify the Software for those purposes;
+- create and use non-commercial derivative works; and
+- redistribute the Software or non-commercial derivative works at no charge, provided that you comply with Section 4.
+
+"Non-Commercial" means not primarily intended for or directed toward commercial advantage or monetary compensation. Internal evaluation by a commercial organization is permitted, but production use by or for a commercial organization is not.
+
+3. Commercial Use Requires Permission
+
+You may not use the Software for a Commercial Purpose without prior written permission from Janiecc.
+
+Commercial Purpose includes, without limitation:
+- use in a paid application, subscription, service, product, or client deliverable;
+- use in production by or for a for-profit business;
+- selling, licensing, renting, or charging for access to the Software or a derivative work;
+- packaging or repackaging the Software or a derivative as a paid template, UI kit, component library, starter kit, boilerplate, SDK, theme, asset pack, course resource, or similar product; or
+- using the Software primarily to promote or support a revenue-generating product or service.
+
+For commercial licensing, contact the repository owner.
+
+4. Attribution, Provenance, and Redistribution Conditions
+
+Any permitted redistribution or substantial derivative work must:
+- retain this LICENSE file;
+- retain the copyright notice for Janiecc;
+- retain PROVENANCE.md, or reproduce its equivalent attribution information in a clearly visible source/documentation location;
+- identify the work as derived from CompanionChatUI by Janiecc and include the official repository URL;
+- clearly mark material modifications made by the redistributor; and
+- preserve any source-level provenance notices included in the Software.
+
+You may not remove, obscure, falsify, or intentionally misrepresent copyright, authorship, license, or provenance information.
+
+5. No Resale or Repackaging
+
+Even where a use would otherwise be Non-Commercial, you may not:
+- sell or offer the Software itself for sale;
+- redistribute the Software for a fee;
+- repackage the Software or a lightly modified derivative as a template, UI kit, starter project, SDK, component pack, or similar distributable product; or
+- sublicense the Software under terms that grant broader rights than this license.
+
+6. Motion Binary and Other Separately Licensed Components
+
+No rights to the proprietary motion implementation source are granted by this license.
+
+Use of the separately distributed motion XCFramework is governed only by GAVANIE_MOTION_LICENSE.md. You may not use this source license to bypass, relicense, redistribute, or expand rights to that binary.
+
+7. Trademarks and Endorsement
+
+This license does not grant permission to use the names "CompanionChatUI", "Janiecc", or associated branding to imply sponsorship, endorsement, or official status.
+
+8. Termination
+
+Your rights under this license terminate automatically if you materially violate its terms. Upon termination, you must stop using and distributing the Software. Rights may be reinstated only by written permission from Janiecc.
+
+9. No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+10. Severability
+
+If any provision of this license is held unenforceable, the remaining provisions remain in effect.
+
+By using, copying, modifying, or redistributing the Software, you agree to these terms.
