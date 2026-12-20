@@ -1,5 +1,7 @@
 # CompanionChatUI
 
+<a href="https://github.com/DasterProkio/awesome-ai-companion"><img src="https://raw.githubusercontent.com/DasterProkio/awesome-ai-companion/main/assets/featured-in-awesome-ai-companion.png" alt="Featured in Awesome AI Companion" height="24"></a>
+
 一个面向 AI 陪伴场景的 iMessage 风格 SwiftUI 聊天界面。
 
 CompanionChatUI 是一个可以独立运行的聊天 UI 项目，包含会话列表、消息气泡、多行输入框、发送状态、Thought Process / Tool Calling、照片与表情包、Chat Info、壁纸与 Liquid Glass，以及完整动效的公开接入层。
